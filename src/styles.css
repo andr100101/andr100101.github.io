@@ -97,3 +97,33 @@
 
 .possibilities .section-heading h2 .inflate-word{display:inline-block;transform:scale(calc(1 + .4 * var(--highlight-progress,0)));transform-origin:left center}
 @media(prefers-reduced-motion:reduce){.possibilities .section-heading h2 .inflate-word{transform:none}}
+
+/* Prévia com rolagem: ao passar o mouse, a captura completa do site rola do topo ao rodapé. */
+.project-image .project-scroll{position:relative;width:100%;aspect-ratio:1264/711;overflow:hidden}
+.project-image .project-scroll img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:auto;object-fit:initial;transform:translateY(0);transition:transform .55s ease-out}
+.project-preview:hover .project-scroll.is-scrolling img,
+.project-preview:focus-visible .project-scroll.is-scrolling img{transform:translateY(var(--scroll-shift,0px));transition:transform var(--scroll-duration,6s) linear}
+@media(prefers-reduced-motion:reduce){.project-image .project-scroll img{transform:none!important;transition:none!important}}
+@media(hover:none),(pointer:coarse){.project-preview .project-scroll img{transform:none!important;transition:none!important}}
+
+/* Interrogação de "VAMOS COMEÇAR?": cresce até 1.3x com a rolagem até o fim da página. */
+.contact-question{display:inline-block;transform-origin:left center;transform:scale(var(--question-scale,1));will-change:transform}
+@media(prefers-reduced-motion:reduce){.contact-question{will-change:auto}}
+
+/* Menu de redes sociais: desce suavemente ao abrir. */
+.social-links{transform-origin:top center;animation:social-menu-down .3s cubic-bezier(.2,.75,.3,1) both}
+@keyframes social-menu-down{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Barra de rolagem na cor de destaque do site, com bordas retas. */
+/* Firefox e navegadores sem as pseudoclasses do WebKit. */
+html{scrollbar-color:var(--accent) var(--paper);scrollbar-width:thin}
+/* Chrome, Edge e Safari: as regras padrão deixam o polegar arredondado.
+   Elas são anuladas e o polegar é desenhado reto pelas pseudoclasses. */
+@supports selector(::-webkit-scrollbar){
+  html{scrollbar-color:auto;scrollbar-width:auto}
+  ::-webkit-scrollbar{width:12px;height:12px;background:var(--paper)}
+  ::-webkit-scrollbar-track{background:var(--paper);border-radius:0}
+  ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}
+  ::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+  ::-webkit-scrollbar-corner{background:var(--paper)}
+}

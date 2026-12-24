@@ -35,7 +35,7 @@ export const profile = {
     'Lay All Your Love on Me — ABBA',
     'Freak on a Leash — Korn',
   ],
-  hobbies: ['Ciclismo', 'Corrida', 'Música', 'Tecnologia', 'Viagens'],
+  hobbies: ['Ciclismo', 'Corrida', 'Música', 'Tecnologia', 'Viagens', 'Xadrez'],
   terminalAbout: '',
 };
 
@@ -58,7 +58,7 @@ export const projects = [
     title: 'Cerâmica do Porto',
     url: 'https://ceramica-do-porto.vercel.app/',
     domain: 'ceramica-do-porto.vercel.app',
-    image: '/assets/ceramica.png',
+    image: '/assets/ceramica-scroll.webp',
     imageAlt: 'Site da Cerâmica do Porto, com a fábrica em destaque e acesso ao catálogo',
     description: 'Uma vitrine para os materiais da empresa. O visitante conhece os produtos, consulta o catálogo e solicita um orçamento pelo WhatsApp.',
   },
@@ -67,9 +67,18 @@ export const projects = [
     title: 'Marli Peterhans',
     url: 'https://marlipeterhanscorretora.com.br/',
     domain: 'marlipeterhanscorretora.com.br',
-    image: '/assets/marli.png',
+    image: '/assets/marli-scroll.webp',
     imageAlt: 'Site da corretora Marli Peterhans, com apresentação de imóveis em Paula Freitas e região',
     description: 'Um espaço para reunir imóveis, apresentar os serviços da corretora e facilitar o contato de quem procura uma oportunidade em Paula Freitas e região.',
+  },
+  {
+    id: 'pisca',
+    title: 'Pisca Estúdio Automotivo',
+    url: 'https://piscaestudioautomotivo.com.br/',
+    domain: 'piscaestudioautomotivo.com.br',
+    image: '/assets/pisca-scroll-2.webp',
+    imageAlt: 'Site do Pisca Estúdio Automotivo, com os serviços de estética automotiva e os resultados antes e depois',
+    description: 'Uma página para o estúdio de estética automotiva. O visitante conhece os serviços, vê os resultados antes e depois e fala direto pelo WhatsApp.',
   },
 ];
 

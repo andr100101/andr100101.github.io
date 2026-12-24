@@ -5,7 +5,7 @@ import Terminal from './Terminal.jsx';
 import JavaLoveButton from './JavaLoveButton.jsx';
 import TypedSurname from './TypedSurname.jsx';
 import SocialLinks from './SocialLinks.jsx';
-import useScrollHighlight from './useScrollHighlight.js';
+import useScrollHighlight, { useEndOfPageScale } from './useScrollHighlight.js';
 
 function RoleIcon({ type }) {
   if (type === 'unespar') {
@@ -84,10 +84,51 @@ function Hero() {
 
 function ProjectCard({ project }) {
   const { surfaceRef, onPointerMove, onPointerLeave } = useProjectTilt();
+  const scrollFrameRef = useRef(null);
+  const scrollImageRef = useRef(null);
+  const [scrollStyle, setScrollStyle] = useState(null);
+
+  // Measure the full-page image and the card frame, so the image scrolls from header to footer.
+  function startScroll() {
+    const frame = scrollFrameRef.current;
+    const image = scrollImageRef.current;
+    if (!frame || !image) return;
+    function apply() {
+      if (!image.naturalWidth) return;
+      const frameHeight = frame.clientHeight;
+      const imageHeight = image.clientWidth * (image.naturalHeight / image.naturalWidth);
+      const shift = Math.min(0, Math.round(frameHeight - imageHeight));
+      if (!shift) return;
+      setScrollStyle({
+        '--scroll-shift': `${shift}px`,
+        '--scroll-duration': `${Math.max(3, Math.abs(shift) / 280).toFixed(1)}s`,
+      });
+    }
+    if (image.complete && image.naturalWidth) apply();
+    else image.addEventListener('load', apply, { once: true });
+  }
+
+  function stopScroll() {
+    setScrollStyle(null);
+  }
+
   return (
     <article className="project" id={project.id} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
-      <a className="project-preview" ref={surfaceRef} href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir ${project.title} em nova aba`}>
-        <div className="project-image"><img src={project.image} alt={project.imageAlt} width="1264" height="711" loading="lazy" /></div>
+      <a
+        className="project-preview"
+        ref={surfaceRef}
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Abrir ${project.title} em nova aba`}
+        onPointerEnter={(event) => { if (event.pointerType === 'mouse') startScroll(); }}
+        onPointerLeave={(event) => { stopScroll(); onPointerLeave(event); }}
+      >
+        <div className="project-image">
+          <div className={`project-scroll${scrollStyle ? ' is-scrolling' : ''}`} ref={scrollFrameRef} style={scrollStyle || undefined}>
+            <img ref={scrollImageRef} src={project.image} alt={project.imageAlt} loading="lazy" />
+          </div>
+        </div>
         <div className="project-domain">{project.domain}</div>
       </a>
       <div className="project-description">
@@ -136,6 +177,7 @@ function Possibilities() {
 
 function Contact() {
   const titleRef = useRef(null);
+  const questionRef = useEndOfPageScale();
   const [titleVisible, setTitleVisible] = useState(false);
 
   useEffect(() => {
@@ -158,7 +200,7 @@ function Contact() {
   return (
     <section className="contact page-width" aria-labelledby="contact-title">
       <div className="contact-layout">
-        <h2 id="contact-title" ref={titleRef} className={`contact-title-reveal${titleVisible ? ' is-visible' : ''}`}>VAMOS<br /> <span>COMEÇAR.</span></h2>
+        <h2 id="contact-title" ref={titleRef} className={`contact-title-reveal${titleVisible ? ' is-visible' : ''}`}>VAMOS<br /> <span>COMEÇAR<span className="contact-question" ref={questionRef}>?</span></span></h2>
         <div>
           <p>Tem um projeto em mente?</p>
           <div className="contact-actions">
